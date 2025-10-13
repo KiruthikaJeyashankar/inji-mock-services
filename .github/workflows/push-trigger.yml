@@ -1,0 +1,32 @@
+name: Maven Package upon a push
+
+on:
+  release:
+    types: [published]
+  pull_request:
+    types: [opened, reopened, synchronize]
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Message for manually triggering'
+        required: false
+        default: 'Triggered for Updates'
+        type: string
+  push:
+    branches:
+      - master
+      - develop
+      - truckpass
+
+jobs:
+  build-truckpass-ui:
+    uses: mosip/kattu/.github/workflows/npm-build.yml@develop
+    with:
+      SERVICE_LOCATION: truck-pass
+      BUILD_ARTIFACT: truckpass-ui
+      NPM_BUILD_TYPE: 'BOB'
+      NODE_VERSION: "18.x"
+    secrets:
+      SLACK_WEBHOOK_URL: ""
+
+ 
